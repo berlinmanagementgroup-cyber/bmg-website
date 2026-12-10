@@ -55,7 +55,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   "@id": "https://berlinmanagementgroup.ai/#organization"
  },
  "datePublished": "2026-05-23",
- "dateModified": "2026-05-23",
+ "dateModified": "2026-12-10",
  "url": "https://berlinmanagementgroup.ai/blog/the-gap-between-your-estimating-tools.html",
  "mainEntityOfPage": {
   "@type": "WebPage",
@@ -947,6 +947,22 @@ footer{color:#B9C2D4}
   .nav-logo .nav-logo-text{font-size:.8rem}
 }
 </style>
+<style>
+/* Page-local worked-example table. Wide screens show a table. Narrow screens stack each row into a labeled card so nothing scrolls sideways. */
+.prose table.bidtable{border-collapse:collapse;width:100%;font-size:.95em;line-height:1.55;margin:0 0 1.4em}
+.prose table.bidtable caption{caption-side:top;text-align:left;font-size:.9rem;color:#5a6478;padding:0 0 .6em}
+.prose table.bidtable th,.prose table.bidtable td{border:1px solid var(--gray-200);padding:10px 12px;text-align:left;vertical-align:top}
+.prose table.bidtable thead th{background:var(--navy);color:var(--white);font-weight:600}
+.prose table.bidtable tbody th{font-weight:600}
+@media (max-width:700px){
+.prose table.bidtable,.prose table.bidtable caption,.prose table.bidtable tbody,.prose table.bidtable tr,.prose table.bidtable th,.prose table.bidtable td{display:block;width:auto}
+.prose table.bidtable thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.prose table.bidtable tbody tr{border:1px solid var(--gray-200);margin:0 0 1em}
+.prose table.bidtable tbody th,.prose table.bidtable td{border:0;border-top:1px solid var(--gray-200)}
+.prose table.bidtable tbody th{border-top:0;background:var(--gray-100)}
+.prose table.bidtable td::before{content:attr(data-label);display:block;font-weight:600;font-size:.85em;color:#5a6478;margin:0 0 2px}
+}
+</style>
 <script async src="https://news.google.com/swg/js/v1/publisher.js"></script>
 </head>
 <body>
@@ -1031,6 +1047,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h2>The seams are where the invisible labor lives</h2>
       <p>Each seam, on its own, is small. One export. One reformat. One paste. One check of which version is current. But there are several of them, on every bid, and the work compounds across a week and a bid list.</p>
       <p>It is also invisible. Togal's screen shows the takeoff finished. Building Connected's screen shows the quotes are in. Neither screen shows the hours an estimator spent carrying data from the first tool to the workbook, or from the inbox to the leveling sheet. No tool you bought reports the cost of the gaps between the tools you bought. That is why this friction is so hard to name. It is easy to see the tools working. It is much harder to see the seams.</p>
+      <h2>Check the seams with one addendum</h2>
+      <p>An addendum makes a good test because it changes the scope after the work has started, so it has to reach every place the bid lives. Take one addendum from a recent bid and fill in a table like the one below. Three questions matter for each place. Which revision does it reflect, who updated it, and how did anyone confirm it?</p>
+      <p><strong>Illustrative example.</strong> The entries below are made up to show the shape of the check. They do not describe a real bid or any particular software.</p>
+      <table class="bidtable">
+        <caption>Illustrative addendum check. Addendum 3 was issued on day 8 and changed the scope of one division. The bid had five subcontractors.</caption>
+        <thead>
+          <tr><th scope="col">Where the bid lives</th><th scope="col">Revision it reflects</th><th scope="col">Who updated it</th><th scope="col">How it was checked</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row" data-label="Where the bid lives">Takeoff</th><td data-label="Revision it reflects">Addendum 3</td><td data-label="Who updated it">The estimator who owns the takeoff</td><td data-label="How it was checked">Compared the changed sheets against the addendum list</td></tr>
+          <tr><th scope="row" data-label="Where the bid lives">Abstract sheet</th><td data-label="Revision it reflects">Addendum 2</td><td data-label="Who updated it">No one assigned</td><td data-label="How it was checked">Not checked</td></tr>
+          <tr><th scope="row" data-label="Where the bid lives">Subcontractor packages</th><td data-label="Revision it reflects">Addendum 2</td><td data-label="Who updated it">Whoever sent the invitations</td><td data-label="How it was checked">Not checked</td></tr>
+          <tr><th scope="row" data-label="Where the bid lives">Leveling sheet</th><td data-label="Revision it reflects">A mix. Addendum 3 for two of the five subcontractors, addendum 2 for the other three</td><td data-label="Who updated it">Whoever entered each quote</td><td data-label="How it was checked">Not checked</td></tr>
+        </tbody>
+      </table>
+      <h3>Reading the check</h3>
+      <ul>
+        <li><strong>Current revision.</strong> Every place should name the same addendum. Here the takeoff has moved to addendum 3 while the abstract sheet and the subcontractor packages are still on addendum 2, and the leveling sheet shows a mix of revisions. A price built on the older revisions could miss the changed scope.</li>
+        <li><strong>Owner.</strong> A place with no named updater is a handoff nobody owns. Give each addendum one person who applies it everywhere and write that name next to it.</li>
+        <li><strong>Verification.</strong> The finding is every row that says not checked. A check can be as small as a second person comparing the addendum's changes to the sheet and initialing it.</li>
+      </ul>
+      <p>A one-line record per addendum is a simple place to start. Fill in the brackets. Addendum [number] received [date]. It changes [scope item]. Applied to the takeoff, abstract sheet, subcontractor packages, and leveling sheet by [name]. Checked by [name] on [date].</p>
       <h2>Your estimator is the integration layer</h2>
       <p>Because nothing connects the tools, a person does. The estimator becomes the courier and the translator, carrying the takeoff into the workbook, carrying the quotes into the leveling sheet, keeping the versions straight. The estimator you hired for judgment spends a real share of the week as connective tissue between systems.</p>
       <p>The tools did not cause that. They simply do not include it. Each was scoped, correctly, to its own stage, and the work of joining the stages was never part of what you purchased.</p>

@@ -55,7 +55,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   "@id": "https://berlinmanagementgroup.ai/#organization"
  },
  "datePublished": "2026-05-23",
- "dateModified": "2026-05-23",
+ "dateModified": "2026-12-10",
  "url": "https://berlinmanagementgroup.ai/blog/turning-past-bids-into-a-cost-database.html",
  "mainEntityOfPage": {
   "@type": "WebPage",
@@ -947,6 +947,22 @@ footer{color:#B9C2D4}
   .nav-logo .nav-logo-text{font-size:.8rem}
 }
 </style>
+<style>
+/* Page-local worked-example table. Wide screens show a table. Narrow screens stack each row into a labeled card so nothing scrolls sideways. */
+.prose table.bidtable{border-collapse:collapse;width:100%;font-size:.95em;line-height:1.55;margin:0 0 1.4em}
+.prose table.bidtable caption{caption-side:top;text-align:left;font-size:.9rem;color:#5a6478;padding:0 0 .6em}
+.prose table.bidtable th,.prose table.bidtable td{border:1px solid var(--gray-200);padding:10px 12px;text-align:left;vertical-align:top}
+.prose table.bidtable thead th{background:var(--navy);color:var(--white);font-weight:600}
+.prose table.bidtable tbody th{font-weight:600}
+@media (max-width:700px){
+.prose table.bidtable,.prose table.bidtable caption,.prose table.bidtable tbody,.prose table.bidtable tr,.prose table.bidtable th,.prose table.bidtable td{display:block;width:auto}
+.prose table.bidtable thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.prose table.bidtable tbody tr{border:1px solid var(--gray-200);margin:0 0 1em}
+.prose table.bidtable tbody th,.prose table.bidtable td{border:0;border-top:1px solid var(--gray-200)}
+.prose table.bidtable tbody th{border-top:0;background:var(--gray-100)}
+.prose table.bidtable td::before{content:attr(data-label);display:block;font-weight:600;font-size:.85em;color:#5a6478;margin:0 0 2px}
+}
+</style>
 <script async src="https://news.google.com/swg/js/v1/publisher.js"></script>
 </head>
 <body>
@@ -1031,6 +1047,34 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p><strong>Structured.</strong> The same cost categories across projects, so a number from one job and a number from another are genuinely comparable. Without that, you have files, not data.</p>
       <p><strong>Searchable.</strong> You can ask a real question and get an answer in minutes. What has this kind of scope cost across our recent jobs of this type. Not by opening twenty workbooks and reading each one.</p>
       <p><strong>Tied to estimating decisions.</strong> It is something an estimator reaches into while building a bid, not an archive admired once a year. If it does not connect to the live workflow, it is just a tidier graveyard.</p>
+      <h2>What one usable record looks like</h2>
+      <p>A usable record holds comparable facts about one priced scope. The example below shows the fields. The amounts are blank on purpose, because it shows structure and is not a price reference.</p>
+      <p><strong>Illustrative example.</strong> Made up to show the fields. It does not describe a real project, subcontractor, or price.</p>
+      <table class="bidtable">
+        <caption>Illustrative cost record for one subcontractor quote.</caption>
+        <thead>
+          <tr><th scope="col">Field</th><th scope="col">Entry</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row" data-label="Field">Record</th><td data-label="Entry">Project P-0000, drywall, quote 2</td></tr>
+          <tr><th scope="row" data-label="Field">Scope</th><td data-label="Entry">CSI division 09, Finishes. Interior metal-stud partitions with drywall, one tenant floor</td></tr>
+          <tr><th scope="row" data-label="Field">Quantity and unit</th><td data-label="Entry">[quantity] square feet of partition area</td></tr>
+          <tr><th scope="row" data-label="Field">Price as quoted</th><td data-label="Entry">$[amount] per square foot of partition area</td></tr>
+          <tr><th scope="row" data-label="Field">Included</th><td data-label="Entry">Framing, board, tape, and finish</td></tr>
+          <tr><th scope="row" data-label="Field">Excluded</th><td data-label="Entry">Paint, access panels, after-hours work</td></tr>
+          <tr><th scope="row" data-label="Field">Source and date</th><td data-label="Entry">Subcontractor quote received [date], revision 2</td></tr>
+          <tr><th scope="row" data-label="Field">Used in</th><td data-label="Entry">Bid submitted [date]. Outcome was [won, lost, or not known]</td></tr>
+          <tr><th scope="row" data-label="Field">Status</th><td data-label="Entry">Current. Quote 1 from the same subcontractor marked superseded on [date]</td></tr>
+          <tr><th scope="row" data-label="Field">Entered by</th><td data-label="Entry">[name], [date]</td></tr>
+        </tbody>
+      </table>
+      <h3>Four checks before a record goes in</h3>
+      <ul>
+        <li><strong>Units.</strong> Confirm the unit matches the quantity. A price per square foot of partition and a price per square foot of floor area describe the same wall differently, so record which one it is.</li>
+        <li><strong>Inclusions and exclusions.</strong> Write them against the same list of items every time, so two records can be compared line by line.</li>
+        <li><strong>Duplicates.</strong> Search for the same subcontractor, project, and scope before adding. A revised quote replaces the earlier one. Keep both, mark the old one superseded with the date, and compare only against the current one.</li>
+        <li><strong>Stale inputs.</strong> Record the quote date and decide the oldest quote you will compare against, based on how quickly prices move in your market. Mark anything older as aged instead of deleting it.</li>
+      </ul>
       <h2>It is not a software project. It is a workflow decision.</h2>
       <p>Here is why this tends not to get done. When a contractor pictures a cost database, the picture is a software project: a tool to buy, an IT initiative, a large build, something for next year. So it stays next year, permanently.</p>
       <p>But the reason the history is unusable is not a missing piece of software. It is that capturing it was never a step in the process. A bid gets submitted, the job moves on, and the cost data is left where it fell. As I wrote about <a href="/blog/the-gap-between-your-estimating-tools.html">the gap between estimating tools</a>, buying software is not the same as implementing a workflow, and this is the same distinction. The history becomes usable when turning a finished bid into structured cost record is part of how a bid closes, the same way a punch list is part of how a job closes. That is implementation, not a purchase.</p>
