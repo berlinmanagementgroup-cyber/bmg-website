@@ -55,7 +55,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   "@id": "https://berlinmanagementgroup.ai/#organization"
  },
  "datePublished": "2026-05-23",
- "dateModified": "2026-05-23",
+ "dateModified": "2026-12-10",
  "url": "https://berlinmanagementgroup.ai/blog/where-the-hours-go-in-a-commercial-construction-bid.html",
  "mainEntityOfPage": {
   "@type": "WebPage",
@@ -947,6 +947,22 @@ footer{color:#B9C2D4}
   .nav-logo .nav-logo-text{font-size:.8rem}
 }
 </style>
+<style>
+/* Page-local worked-example table. Wide screens show a table. Narrow screens stack each row into a labeled card so nothing scrolls sideways. */
+.prose table.bidtable{border-collapse:collapse;width:100%;font-size:.95em;line-height:1.55;margin:0 0 1.4em}
+.prose table.bidtable caption{caption-side:top;text-align:left;font-size:.9rem;color:#5a6478;padding:0 0 .6em}
+.prose table.bidtable th,.prose table.bidtable td{border:1px solid var(--gray-200);padding:10px 12px;text-align:left;vertical-align:top}
+.prose table.bidtable thead th{background:var(--navy);color:var(--white);font-weight:600}
+.prose table.bidtable tbody th{font-weight:600}
+@media (max-width:700px){
+.prose table.bidtable,.prose table.bidtable caption,.prose table.bidtable tbody,.prose table.bidtable tr,.prose table.bidtable th,.prose table.bidtable td{display:block;width:auto}
+.prose table.bidtable thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.prose table.bidtable tbody tr{border:1px solid var(--gray-200);margin:0 0 1em}
+.prose table.bidtable tbody th,.prose table.bidtable td{border:0;border-top:1px solid var(--gray-200)}
+.prose table.bidtable tbody th{border-top:0;background:var(--gray-100)}
+.prose table.bidtable td::before{content:attr(data-label);display:block;font-weight:600;font-size:.85em;color:#5a6478;margin:0 0 2px}
+}
+</style>
 <script async src="https://news.google.com/swg/js/v1/publisher.js"></script>
 </head>
 <body>
@@ -1039,6 +1055,34 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p><strong>Chasing subs.</strong> Sending the invitations is the fast part. A platform like Building Connected pushes packages out to a sub list in a few clicks. Then the real work starts, and the real work is waiting and following up. Subs go quiet. Two days before the deadline a division has no coverage, or only one number, and the estimator turns into a collections agent, working the phone for quotes instead of working the bid.</p>
       <p><strong>Leveling.</strong> This is the hardest of the three and the most underestimated. Sub quotes come back in different shapes. One includes a scope item, the next excludes it, a third does not mention it at all. Before any of them can be compared, someone has to normalize them, line by line, and decide what each exclusion really means. That is judgment work, it is slow, and it lands at the worst possible moment, because it cannot even start until the quotes are in.</p>
       <p>Stack those three and you get the thing every estimating team recognizes: the final hours before a bid are a scramble. Decisions that deserve thought get made fast, because the clock is the clock.</p>
+      <h2>Log one bid to separate work from waiting</h2>
+      <p>Work hours and calendar days are different numbers. Work hours are the time people actually spend on a stage. Days open is how long the stage stays unfinished, and much of that can be waiting on an owner, a sub, or the stage before it. The two call for different fixes, so it helps to see both.</p>
+      <p>Pick a bid you have already submitted and fill in a log like the one below. For each stage, write the first and last day anyone touched it. Then ask the person who did the work how many hours they actually spent. A rough number is fine.</p>
+      <p><strong>Illustrative example.</strong> The numbers below are made up to show the arithmetic. They do not come from a client or a real bid.</p>
+      <p>The log has seven rows and the list earlier in this article has six jobs. The only difference is that this example splits the sixth job, leveling and the number, into leveling and final pricing and review. The sub quote chase is the sub solicitation stage, shown here with the waiting included.</p>
+      <table class="bidtable">
+        <caption>Illustrative bid time log. The bid opened on day 1 and was submitted on day 12.</caption>
+        <thead>
+          <tr><th scope="col">Stage</th><th scope="col">Work hours</th><th scope="col">Days open</th><th scope="col">Likely waiting on</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row" data-label="Stage">Go or no-go</th><td data-label="Work hours">1.5</td><td data-label="Days open">2 (days 1 to 2)</td><td data-label="Likely waiting on">The owner's decision</td></tr>
+          <tr><th scope="row" data-label="Stage">Scope review</th><td data-label="Work hours">4</td><td data-label="Days open">2 (days 2 to 3)</td><td data-label="Likely waiting on">Answers to open scope questions</td></tr>
+          <tr><th scope="row" data-label="Stage">Takeoff</th><td data-label="Work hours">12</td><td data-label="Days open">4 (days 3 to 6)</td><td data-label="Likely waiting on">Very little</td></tr>
+          <tr><th scope="row" data-label="Stage">Sub quote chase</th><td data-label="Work hours">6</td><td data-label="Days open">8 (days 3 to 10)</td><td data-label="Likely waiting on">Subs who have not answered</td></tr>
+          <tr><th scope="row" data-label="Stage">Abstract sheet</th><td data-label="Work hours">10</td><td data-label="Days open">5 (days 6 to 10)</td><td data-label="Likely waiting on">Takeoff quantities and late quotes</td></tr>
+          <tr><th scope="row" data-label="Stage">Leveling</th><td data-label="Work hours">9</td><td data-label="Days open">3 (days 10 to 12)</td><td data-label="Likely waiting on">The last quotes to arrive</td></tr>
+          <tr><th scope="row" data-label="Stage">Final pricing and review</th><td data-label="Work hours">4</td><td data-label="Days open">1 (day 12)</td><td data-label="Likely waiting on">Leveling to finish</td></tr>
+        </tbody>
+      </table>
+      <h3>Reading the log</h3>
+      <ul>
+        <li><strong>Add the work hours.</strong> 1.5 + 4 + 12 + 6 + 10 + 9 + 4 = 46.5 hours. At eight hours a day, that is a little under six days of effort (46.5 ÷ 8 is about 5.8).</li>
+        <li><strong>Do not add the days open.</strong> That column totals 25 (2 + 2 + 4 + 8 + 5 + 3 + 1), which is more than the 12 days the bid ran, because stages overlap. Count from the first day to the last instead. Day 1 through day 12 is 12 calendar days.</li>
+        <li><strong>Divide hours by days open for each stage.</strong> Treat the result as a clue and not as proof. The sub quote chase took 6 hours across 8 open days, which is 0.75 hours a day. A low number like that fits a stage that was mostly waiting, but it could also mean the work was set aside for other bids. Leveling took 9 hours across 3 days, which is 3 hours a day. A high number like that fits real work squeezed against the deadline, but it could also reflect a few long days.</li>
+        <li><strong>Check the dates before you act.</strong> For the chase, look at when each quote was requested and when it came back. If the gaps are long, try earlier follow-up on the next bid and compare the result. It may shorten the chase and it may not. For leveling, look at when the last quote arrived and when leveling began, then test a standard layout for incoming quotes and an earlier start on the next bid.</li>
+      </ul>
+      <p>Two stages can both feel slow and still need different fixes. The log gives you a first guess about which is which, and the dates and a test on the next bid show whether the guess holds.</p>
       <h2>Why the time pools there</h2>
       <p>Look at where each stage lives. The takeoff lives in takeoff software. The sub invitations live in a bid-distribution platform. The abstract sheet lives in an Excel workbook. The sub conversations live in an email thread. Four stages, four separate places, and not one of them hands its output to the next.</p>
       <p>So a person carries the work across every seam by hand. Takeoff quantities get re-keyed into the workbook. Sub numbers get copied out of email into the leveling sheet. Nothing is integrated, so the estimator is the integration. The friction is not inside any one tool. Each tool is genuinely good at its own job. The friction lives in the gaps between them, and the estimator is the thing filling the gaps.</p>
