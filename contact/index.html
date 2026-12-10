@@ -1263,9 +1263,16 @@ function closeServeDropdown(d){
         };
         watchdogId = setTimeout(redirectOnce, 1500);
 
+        /* Internal QA submissions (BOTH utm_source=bmg_qa and utm_medium=internal_test in the
+           submitted data; exact, case-sensitive) report a distinct test-only event instead of
+           form_submit_success, so they stay measurable without counting as a real lead. Same
+           callback and timeout behaviour; no form contents are placed in the event. */
+        var isQaSubmission = requestBody.utm_source === 'bmg_qa' &&
+          requestBody.utm_medium === 'internal_test';
+
         try {
           window.dataLayer.push({
-            event: 'form_submit_success',
+            event: isQaSubmission ? 'bmg_test_inquiry_success' : 'form_submit_success',
             form_name: 'contact_form',
             submission_method: 'formspree',
             eventCallback: redirectOnce,

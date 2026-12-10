@@ -97,6 +97,24 @@ var ATTRIBUTION_FIELDS = [
   'campaign_id', 'ad_id', 'oppref'
 ];
 
+/* Internal QA marker (2026-12-10). A submission made by BMG's own testing carries BOTH
+ * utm_source=bmg_qa AND utm_medium=internal_test in its submitted data (the landing URL's
+ * query string, captured into hidden fields by bmg-attribution.js). Such a submission is
+ * still a real Formspree submission (it reaches the inbox, with its full attribution), but it
+ * is not a commercial conversion, so it must not be reported to OpenAI as lead_created.
+ *
+ * Deliberately narrow: exact, case-sensitive, both fields required. One field alone, a near
+ * miss (different case, extra whitespace, a different value), or a non-string value does NOT
+ * qualify, so real traffic and real paid traffic are never suppressed by accident. Anyone able
+ * to add these two fields can only withhold ad reporting for their own submission; the inquiry
+ * itself still reaches the inbox exactly as before. */
+var QA_UTM_SOURCE = 'bmg_qa';
+var QA_UTM_MEDIUM = 'internal_test';
+
+function isInternalQaSubmission(fields) {
+  return fields.utm_source === QA_UTM_SOURCE && fields.utm_medium === QA_UTM_MEDIUM;
+}
+
 function redirectOrJson(isFormEncoded, redirectPath, statusCode, jsonBody) {
   if (isFormEncoded) {
     return { statusCode: 302, headers: { Location: redirectPath }, body: '' };
@@ -185,6 +203,15 @@ exports.handler = async function (event) {
     // Pass Formspree's own error through so the existing client-side error message still
     // makes sense (e.g. validation errors Formspree itself rejects).
     return redirectOrJson(isFormEncoded, '/contact/', formspreeResp.status, formspreeText);
+  }
+
+  // Formspree has accepted an internal QA submission: it is in the inbox and the visitor-facing
+  // response is identical to any other success, but it is not a conversion, so nothing is
+  // reported to OpenAI. (Logs the fact only - never any submitted content.)
+  if (isInternalQaSubmission(forwardBody)) {
+    console.log('[submit-inquiry] Internal QA submission (bmg_qa/internal_test); ' +
+      'accepted by Formspree, OpenAI conversion not reported.');
+    return redirectOrJson(isFormEncoded, '/thank-you/', 200, formspreeText);
   }
 
   // Formspree has now genuinely accepted this submission. Only now does a conversion exist
