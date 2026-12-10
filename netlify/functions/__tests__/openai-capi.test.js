@@ -97,7 +97,7 @@ test('a well-formed oppref is preserved byte-for-byte, including past the 128-ch
     type: 'appointment_scheduled',
     eventId: 'calendly_xyz',
     oppref: longButPlausibleOppref,
-    sourceUrl: 'https://calendly.com/brad-berlinmanagementgroup/30min-discovery'
+    sourceUrl: 'https://calendly.com/bradberlin/30min'
   });
   assert.equal(result.ok, true);
   assert.equal(result.event.oppref, longButPlausibleOppref, 'must be byte-for-byte identical, not truncated');
@@ -110,7 +110,7 @@ test('an oppref past the sanity ceiling is dropped, not truncated - the rest of 
     type: 'appointment_scheduled',
     eventId: 'calendly_xyz',
     oppref: absurdOppref,
-    sourceUrl: 'https://calendly.com/brad-berlinmanagementgroup/30min-discovery'
+    sourceUrl: 'https://calendly.com/bradberlin/30min'
   });
   assert.equal(result.ok, true);
   assert.equal(result.event.oppref, undefined, 'must not send a truncated fragment of it');

@@ -132,7 +132,7 @@ exports.handler = async function (event) {
     oppref: tracking.salesforce_uuid,
     // The real "web" location of this action is the booking page itself, not a Calendly
     // API URI (invitee.uri/scheduled_event.uri are API resource references, not web pages).
-    sourceUrl: 'https://calendly.com/brad-berlinmanagementgroup/30min-discovery'
+    sourceUrl: 'https://calendly.com/bradberlin/30min'
   });
 
   if (!built.ok) {
